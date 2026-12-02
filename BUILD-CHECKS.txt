@@ -1,0 +1,5 @@
+PHP syntax checked: 14 files on PHP 8.4.28.
+Unit tests passed: parser, presence, rejoin, storage, subscribers, settings.
+JavaScript syntax checked with Node.
+HTTP API and mock Telnet integration passed.
+PHP 7.4.16 runtime and real PBX were not available for execution tests.

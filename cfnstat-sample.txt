@@ -1,0 +1,145 @@
+Fri Nov 20 09:27:07 MSK 2026
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   1                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  1) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    1103       |        2    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   2                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  2) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    1181       |        3    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   3                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  3) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    1259       |        4    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   4                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  4) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    1337       |        5    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   5                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|
+
+
+Confn is Busy ocupconfn(  5) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    2712       |        6    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   6                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  6) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    2854       |        7    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   7                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  7) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    2996       |        8    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   8                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  8) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    3138       |       10    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :   9                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON_VIRTUAL-30                     |
+|                     Confn is Busy ocupconfn(  9) = FALSE                        |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code
+
+
+|
+|---------------------------------------------------------------------------------|
+|    3280       |        9    |       27     |     0    |      32      |     -1   |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :  10                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_ADD_ON-30                             |
+|                     Confn is Busy ocupconfn( 10) = TRUE                         |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    2544       |        2    |       27     |     0    |      96      |   4076   |
+|---------------------------------------------------------------------------------|
+|it  -1 , neqph 3810 , directory number  9431009                                  |
+ --------------------------------------------------------------------------------- 
+
+ --------------------------------------------------------------------------------- 
+|                     Conference Index number :  11                               |
+|                     Conference Terminal type : CFN_TERM                         |
+|                     Conference type : DSP_STANDARD-30                           |
+|                     Confn is Busy ocupconfn( 11) = TRUE                         |
+|                     Conference State : in service                               |
+|---------------------------------------------------------------------------------|
+|  neqph_board  | crystal nb  |  coupler nb  |  back us |   term nb    |   code   |
+|---------------------------------------------------------------------------------|
+|    3852       |        2    |        9     |     0    |      96      |   4075   |
+|---------------------------------------------------------------------------------|
+|it  -1 , neqph 2061 , directory number  9431099                                  |
+ --------------------------------------------------------------------------------- 
+
+Maximum number of participants in casual conferece is 7
