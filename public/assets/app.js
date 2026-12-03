@@ -44,7 +44,7 @@ async function deletePerson(number){
 async function loadDirectory(){const data=await api('subscribers');subscribers=data.subscribers;renderDirectory();}
 function plan(){clearTimeout(timer);timer=setTimeout(refresh,settings.poll_seconds*1000);}
 async function refresh(){if(busy)return;busy=true;clearTimeout(timer);$('#refresh').disabled=true;
- try{const d=await api('conferences');snapshot=d;applySettings(d.settings);renderRooms();notice((d.mode==='test'?'ТЕСТОВЫЙ РЕЖИМ. ':'')+'Последнее наблюдение: '+date(d.fetchedAt)+'. Длительность — по последнему успешному опросу.');}
+ try{const d=await api('conferences');snapshot=d;applySettings(d.settings);renderRooms();notice((d.mode==='test'?'ТЕСТОВЫЙ РЕЖИМ. ':'')+'Последнее наблюдение: '+date(d.fetchedAt));}
  catch(e){notice('Ошибка обновления. Показанные данные устарели; время не увеличивается. '+e.message,true);}
  finally{busy=false;$('#refresh').disabled=false;plan();}
 }
