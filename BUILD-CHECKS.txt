@@ -1,5 +1,6 @@
-PHP syntax checked: 14 files on PHP 8.4.28.
-Unit tests passed: parser, presence, rejoin, storage, subscribers, settings.
-JavaScript syntax checked with Node.
-HTTP API and mock Telnet integration passed.
-PHP 7.4.16 runtime and real PBX were not available for execution tests.
+Build checks 2026-12-02
+PHP 8.4.28
+All PHP files: php -l passed.
+php tests/run.php passed.
+HTTP integration: root redirect, CSRF, demo snapshot, subscriber add/delete, isolated demo storage, text settings, validation, mode switching passed.
+Real Alcatel, Apache .htaccess, browser rendering and PHP 7.4 runtime were not available for testing.

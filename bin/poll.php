@@ -1,7 +1,8 @@
 <?php
 declare(strict_types=1);
 if (PHP_SAPI !== 'cli') { http_response_code(403); exit; }
-$base = require dirname(__DIR__) . '/config.php';
+$file=dirname(__DIR__).'/config.php';
+$base=require is_file($file)?$file:dirname(__DIR__).'/config.example.php';
 foreach (['JsonStore','RuntimeConfig','Presence','Parser','TelnetClient','Monitor'] as $class) {
     require_once dirname(__DIR__) . '/app/' . $class . '.php';
 }

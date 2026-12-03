@@ -8,6 +8,12 @@ final class Subscribers {
   usort($rows,static function(array $a,array $b): int {return strnatcmp((string)$a['number'],(string)$b['number']);});
   return $rows;
  }
+ public function delete(string $number): void {
+  if (!preg_match('/^[0-9+*#]{1,64}$/D',$number)) throw new InvalidArgumentException('Некорректный номер.');
+  $this->store->update(static function(array $rows) use ($number): array {
+   return array_values(array_filter($rows,static function(array $row) use ($number): bool {return (string)$row['number']!==$number;}));
+  });
+ }
  public function save(array $input): array {
   foreach ($input as $key=>$v) if (!in_array($key,['number','name','vksp','originalNumber'],true)) throw new InvalidArgumentException('Недопустимое поле абонента.');
   foreach (['number','name','vksp'] as $key) {

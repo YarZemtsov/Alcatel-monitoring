@@ -8,6 +8,8 @@ function check(bool $condition, string $message): void {
 }
 $temp = sys_get_temp_dir() . '/conference-test-' . bin2hex(random_bytes(6));
 mkdir($temp,0700,true);
+require_once dirname(__DIR__).'/app/Monitor.php';
+require_once dirname(__DIR__).'/app/TelnetClient.php';
 try {
     $rooms = CfnstatParser::parse(file_get_contents(dirname(__DIR__).'/cfnstat-sample.txt'));
     check(array_column($rooms,'code') === ['4076','4075'],'Parser: codes');
@@ -37,8 +39,30 @@ try {
     check($runtime->effective()['app']['poll_seconds']===20,'Runtime config');
     try {$runtime->save(['host'=>1]);throw new Exception('Host accepted');}
     catch(InvalidArgumentException $expected) {}
-    echo "Parser, presence, rejoin, storage, subscribers and settings tests passed\n";
+    $directory->save(['number'=>'94310990','name'=>'Other','vksp'=>'']);
+    $directory->delete('9431099');
+    check(array_column($directory->all(),'number')===['94310990'],'Delete must match exact number');
+    $directory->delete('9431099');
+    try {$directory->delete('');throw new Exception('Empty delete accepted');}
+    catch(InvalidArgumentException $expected) {}
+    $runtime->save(['title'=>'Новый заголовок','subtitle'=>'Подзаголовок','test_mode'=>true]);
+    check($runtime->effective()['app']['title']==='Новый заголовок','Title override');
+    check($runtime->publicValues()['test_mode']===true,'Test mode override');
+    try {$runtime->save(['test_mode'=>'true']);throw new Exception('String boolean accepted');}
+    catch(InvalidArgumentException $expected) {}
+    try {$runtime->save(['title'=>'']);throw new Exception('Empty title accepted');}
+    catch(InvalidArgumentException $expected) {}
+    $demo=$runtime->effective();
+    $demo['monitor']['max_output_bytes']=2097152;
+    $demo['monitor']['cache_ttl']=0;
+    $demoSnapshot=(new ConferenceMonitor($demo))->snapshot();
+    check($demoSnapshot['mode']==='test','Demo snapshot');
+    check(count($demoSnapshot['conferences'])===2,'Demo rooms');
+    check(!file_exists($temp.'/cfnstat-cache.json'),'Demo overwrote live cache');
+    check(file_exists($temp.'/demo/presence.json'),'Demo presence isolation');
+    echo "Parser, presence, storage, exact delete, settings and offline demo tests passed\n";
 } finally {
+    if (is_dir($temp.'/demo')) {foreach(glob($temp.'/demo/*') as $file) unlink($file);rmdir($temp.'/demo');}
     foreach(glob($temp.'/*') as $file) unlink($file);
     rmdir($temp);
 }

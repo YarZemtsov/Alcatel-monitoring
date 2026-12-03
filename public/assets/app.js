@@ -23,7 +23,7 @@ function renderRooms(){
  if(!snapshot.conferences.length){const d=document.createElement('div');d.className='card empty';d.textContent='Активных конференций нет.';root.append(d);return;}
  for(const c of snapshot.conferences){
   const card=document.createElement('article');card.className='card';const title=document.createElement('div');title.className='roomtitle';
-  const label=document.createElement('strong');label.textContent='Конференция '+c.code;const count=document.createElement('span');count.textContent='Индекс '+c.index+' · Участников: '+c.participantsCount;title.append(label,count);card.append(title);
+  const label=document.createElement('strong');label.textContent='Конференция '+c.number;const count=document.createElement('span');count.textContent='Участников: '+c.participantsCount;title.append(label,count);card.append(title);
   const scroll=document.createElement('div');scroll.className='scroll';const table=document.createElement('table');
   const head=document.createElement('thead'),hr=document.createElement('tr');for(const t of ['Телефон','Имя','ВКСП','Время в созвоне','Действия']){const th=document.createElement('th');th.textContent=t;hr.append(th);}head.append(hr);table.append(head);
   const body=document.createElement('tbody');
@@ -31,16 +31,25 @@ function renderRooms(){
   if(!c.participants.length){const tr=document.createElement('tr');const td=cell(tr,'Нет участников');td.colSpan=5;body.append(tr);}table.append(body);scroll.append(table);card.append(scroll);root.append(card);
  }
 }
-function renderDirectory(){const root=$('#directoryRows');root.replaceChildren();const q=$('#search').value.toLocaleLowerCase();for(const p of subscribers){if(![p.number,p.name,p.vksp].join(' ').toLocaleLowerCase().includes(q))continue;const tr=document.createElement('tr');cell(tr,p.number);cell(tr,p.name||'—');cell(tr,p.vksp||'—');cell(tr,'').append(button('Изменить',()=>edit(p.number,p.name,p.vksp,p.number)));root.append(tr);}}
+function renderDirectory(){const root=$('#directoryRows');root.replaceChildren();const q=$('#search').value.toLocaleLowerCase();for(const p of subscribers){if(![p.number,p.name,p.vksp].join(' ').toLocaleLowerCase().includes(q))continue;const tr=document.createElement('tr');cell(tr,p.number);cell(tr,p.name||'—');cell(tr,p.vksp||'—');cell(tr,'').append(button('Изменить',()=>edit(p.number,p.name,p.vksp,p.number)),button('Удалить из базы',()=>deletePerson(p.number)));root.append(tr);}}
+function applySettings(values, fill=false){
+ settings=values;document.title=values.title;$('#appTitle').textContent=values.title;$('#appSubtitle').textContent=values.subtitle;$('#testBadge').hidden=!values.test_mode;
+ if(fill)for(const [k,v] of Object.entries(values)){const el=$('#settingsForm').elements[k];if(!el)continue;if(el.type==='checkbox')el.checked=v;else el.value=v;}
+}
+function enrichSnapshot(){if(!snapshot)return;const map=new Map(subscribers.map(p=>[p.number,p]));for(const room of snapshot.conferences)for(const p of room.participants){const row=map.get(p.number);p.name=row?.name||'';p.vksp=row?.vksp||'';p.known=!!row;}renderRooms();}
+async function deletePerson(number){
+ if(!confirm('Удалить номер '+number+' из базы? Участник останется в конференции.'))return;
+ try{await api('subscribers/delete',{number});$('#editor').hidden=true;await loadDirectory();enrichSnapshot();notice('Номер удалён из базы. Соединение не изменено.');}catch(e){notice(e.message,true);}
+}
 async function loadDirectory(){const data=await api('subscribers');subscribers=data.subscribers;renderDirectory();}
 function plan(){clearTimeout(timer);timer=setTimeout(refresh,settings.poll_seconds*1000);}
 async function refresh(){if(busy)return;busy=true;clearTimeout(timer);$('#refresh').disabled=true;
- try{const d=await api('conferences');snapshot=d;settings.poll_seconds=d.pollSeconds;renderRooms();notice('Последнее наблюдение: '+date(d.fetchedAt)+'. Длительность — по последнему успешному опросу.');}
+ try{const d=await api('conferences');snapshot=d;applySettings(d.settings);renderRooms();notice((d.mode==='test'?'ТЕСТОВЫЙ РЕЖИМ. ':'')+'Последнее наблюдение: '+date(d.fetchedAt)+'. Длительность — по последнему успешному опросу.');}
  catch(e){notice('Ошибка обновления. Показанные данные устарели; время не увеличивается. '+e.message,true);}
  finally{busy=false;$('#refresh').disabled=false;plan();}
 }
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(s=>s.hidden=s.id!==b.dataset.tab);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));if(b.dataset.tab==='directory')loadDirectory().catch(e=>notice(e.message,true));}));
 $('#refresh').addEventListener('click',refresh);$('#add').addEventListener('click',()=>edit());$('#cancel').addEventListener('click',()=>$('#editor').hidden=true);$('#search').addEventListener('input',renderDirectory);
 $('#subscriberForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,b=form.querySelector('[type=submit]');b.disabled=true;try{const input={};for(const k of ['number','name','vksp','originalNumber'])input[k]=form.elements[k].value;await api('subscribers',input);$('#editor').hidden=true;await loadDirectory();if(snapshot){const map=new Map(subscribers.map(p=>[p.number,p]));for(const room of snapshot.conferences)for(const p of room.participants){const row=map.get(p.number);p.name=row?.name||'';p.vksp=row?.vksp||'';p.known=!!row;}renderRooms();}notice('Абонент сохранён.');}catch(error){$('#editorError').textContent=error.message;}finally{b.disabled=false;}});
-$('#settingsForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('[type=submit]');b.disabled=true;try{const values={};for(const k of ['poll_seconds','cache_ttl','timeout','command_timeout'])values[k]=Number(f.elements[k].value);const d=await api('settings',values);settings=d.settings;notice('Настройки сохранены.');plan();}catch(error){notice(error.message,true);}finally{b.disabled=false;}});
-(async()=>{try{const data=await api('bootstrap');csrf=data.csrf;settings=data.settings;for(const [k,v] of Object.entries(settings))$('#settingsForm').elements[k].value=v;await loadDirectory();await refresh();}catch(e){notice('Ошибка запуска: '+e.message,true);}})();
+$('#settingsForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,b=f.querySelector('[type=submit]');b.disabled=true;try{const values={};for(const k of ['poll_seconds','cache_ttl','timeout','command_timeout'])values[k]=Number(f.elements[k].value);values.title=f.elements.title.value;values.subtitle=f.elements.subtitle.value;values.test_mode=f.elements.test_mode.checked;const d=await api('settings',values);applySettings(d.settings,true);snapshot=null;renderRooms();$('#editor').hidden=true;await loadDirectory();await refresh();}catch(error){notice(error.message,true);}finally{b.disabled=false;}});
+(async()=>{try{const data=await api('bootstrap');csrf=data.csrf;applySettings(data.settings,true);await loadDirectory();await refresh();}catch(e){notice('Ошибка запуска: '+e.message,true);}})();

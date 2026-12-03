@@ -4,7 +4,8 @@ final class ConferenceMonitor {
  private array $config;
  public function __construct(array $config) {$this->config=$config;}
  public function snapshot(): array {
-  $dir=$this->config['storage_dir']; JsonStore::directory($dir);
+  $test=!empty($this->config['app']['test_mode']);
+  $dir=$this->config['storage_dir'].($test?'/demo':''); JsonStore::directory($dir);
   $lock=fopen($dir.'/monitor.lock','c');
   if ($lock===false) throw new RuntimeException('Не удалось открыть блокировку мониторинга.');
   try {
@@ -15,11 +16,14 @@ final class ConferenceMonitor {
    if (($cached['schema']??0)===2 && isset($cached['fetchedAt']) && $ttl>0 && time()>=$cached['fetchedAt'] && time()-$cached['fetchedAt']<$ttl) return $cached;
    $telnet=$this->config['telnet'];
    $telnet['max_output_bytes']=$this->config['monitor']['max_output_bytes'];
-   $raw=(new TelnetClient($telnet))->cfnstat();
+   if ($test) {
+    $raw=file_get_contents(dirname(__DIR__).'/cfnstat-sample.txt');
+    if ($raw===false) throw new RuntimeException('Нет тестового файла cfnstat.');
+   } else {$raw=(new TelnetClient($telnet))->cfnstat();}
    $rooms=CfnstatParser::parse($raw);
    $now=time();
    $rooms=(new ConferencePresence($dir.'/presence.json'))->update($rooms,$now);
-   $data=['ok'=>true,'schema'=>2,'mode'=>'monitoring','fetchedAt'=>$now,'updatedAt'=>gmdate('c',$now),'conferences'=>$rooms];
+   $data=['ok'=>true,'schema'=>2,'mode'=>$test?'test':'monitoring','fetchedAt'=>$now,'updatedAt'=>gmdate('c',$now),'conferences'=>$rooms];
    $cache->write($data);
    return $data;
   } finally {flock($lock,LOCK_UN);fclose($lock);}
