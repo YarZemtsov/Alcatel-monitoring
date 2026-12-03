@@ -18,7 +18,7 @@ session_write_close();
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
-header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'");
 $runtime=new RuntimeConfig($base);
 $config=$runtime->effective();
 $dataDir=$config['storage_dir'].(!empty($config['app']['test_mode'])?'/demo':'');
