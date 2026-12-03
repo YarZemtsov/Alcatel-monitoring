@@ -1,1 +1,16 @@
+# Prefer configuring the virtual host DocumentRoot directly to public/.
+# For installations under /alcatel/, expose only the redirect and public/.
+Options -Indexes
+DirectoryIndex index.php
 Require all denied
+
+<Files "index.php">
+    Require all granted
+</Files>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:index\.php)?$ public/ [R=302,L]
+    RewriteRule ^public(?:/|$) - [L]
+    RewriteRule ^ - [F,L]
+</IfModule>
