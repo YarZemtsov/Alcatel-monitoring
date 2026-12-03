@@ -32,6 +32,20 @@ final class Subscribers {
   });
   return $row;
  }
+ public function delete(array $input): string {
+  if (array_keys($input)!==['number'] || !is_string($input['number']) || preg_match('/^[0-9+*#]{1,64}$/D',$input['number'])!==1) throw new InvalidArgumentException('Укажите точный телефонный номер.');
+  $number=$input['number'];
+  $this->store->update(static function(array $rows) use ($number): array {
+   $next=[]; $found=false;
+   foreach($rows as $row) {
+    if ((string)$row['number']===$number) {$found=true;continue;}
+    $next[]=$row;
+   }
+   if (!$found) throw new InvalidArgumentException('Абонент уже отсутствует в справочнике.');
+   return $next;
+  });
+  return $number;
+ }
  public function enrich(array $snapshot): array {
   $map=[];foreach($this->all() as $row) $map['n:'.$row['number']]=$row;
   foreach($snapshot['conferences'] as &$room) {

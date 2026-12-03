@@ -12,6 +12,7 @@ try {
   if ($raw===false||strlen($raw)>16384) jsonOut(['ok'=>false,'error'=>'Запрос слишком большой.'],413);
   try {$input=json_decode($raw,true,32,JSON_THROW_ON_ERROR);} catch(JsonException $error) {throw new InvalidArgumentException('Некорректный JSON.');}
   if (!is_array($input)) throw new InvalidArgumentException('Ожидается объект JSON.');
+  if ($route==='subscribers/delete') jsonOut(['ok'=>true,'deletedNumber'=>$subscribers->delete($input)]);
   if ($route==='subscribers') jsonOut(['ok'=>true,'subscriber'=>$subscribers->save($input)]);
   if ($route==='settings') jsonOut(['ok'=>true,'settings'=>$runtime->save($input)]);
   // Ни один путь не отправляет команды mute / kick / произвольные команды.
