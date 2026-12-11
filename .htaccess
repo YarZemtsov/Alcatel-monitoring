@@ -1,6 +1,5 @@
 Options -Indexes
 DirectoryIndex index.php
-Require all denied
 <Files "index.php">
     Require all granted
 </Files>
