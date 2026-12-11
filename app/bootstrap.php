@@ -32,12 +32,16 @@ ini_set('session.use_only_cookies', '1');
 
 session_name('conference_monitor');
 
+$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https')
+    || ((int)($_SERVER['SERVER_PORT'] ?? 0) === 443);
+
 session_set_cookie_params([
     'lifetime' => 0,
     'path'     => '/',
-    'secure'   => true,
+    'secure'   => $isHttps,
     'httponly' => true,
-    'samesite' => 'None',
+    'samesite' => 'Lax',
 ]);
 
 session_start();
